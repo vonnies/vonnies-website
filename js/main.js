@@ -72,8 +72,18 @@
 /* ---- Eigen bezoekers- en klikteller (Cloudflare Worker op /api/e, geen cookies) ---- */
 (function(){
   var live=/(^|\.)vonnieswaxenslijpservice\.nl$/.test(location.hostname);
+  /* Eigen bezoeken uitsluiten: open de site één keer met ?niettellen (per browser/apparaat).
+     Weer meetellen: ?weltellen. Alleen deze ene vlag wordt in de browser bewaard, geen tracking. */
+  var KEY='vonnies-niet-tellen', uit=false, q=location.search;
+  try{
+    if(/[?&]niettellen\b/.test(q)){ localStorage.setItem(KEY,'1'); alert('Deze browser telt niet meer mee in de statistieken van Vonnies.'); }
+    else if(/[?&]weltellen\b/.test(q)){ localStorage.removeItem(KEY); alert('Deze browser telt weer mee in de statistieken van Vonnies.'); }
+    uit=localStorage.getItem(KEY)==='1';
+    if(/[?&](niet|wel)tellen\b/.test(q) && history.replaceState){ history.replaceState(null,'',location.pathname+location.hash); }
+  }catch(e){}
   function meet(t,d){
     d=d||{}; d.t=t;
+    if(uit){ if(window.console) console.debug('[meting overgeslagen: niet tellen]',d); return; }
     if(!live){ if(window.console) console.debug('[meting]',d); return; }
     try{
       var body=new Blob([JSON.stringify(d)],{type:'text/plain'});
