@@ -53,6 +53,15 @@ a{color:inherit}
   .top nav a:last-child{border-bottom:0}
 }
 
+/* tijdelijke melding bovenaan (sluiting, aangepaste tijden) */
+.melding{padding:16px 0 0}
+.melding-vak{display:flex; align-items:center; justify-content:space-between; gap:18px 32px; background:var(--yellow); color:var(--on-yellow); padding:20px 26px; box-shadow:6px 6px 0 var(--purple)}
+.melding p{margin:0; font-size:16px; line-height:1.5}
+.melding p+p{margin-top:4px}
+.melding .melding-kop{font-size:clamp(19px,2.2vw,24px); font-weight:900; text-transform:uppercase; line-height:1.2; margin-bottom:8px}
+.melding .btn{flex:none; background:#0B0710; color:#FFEA17; border-color:#0B0710}
+@media (max-width:760px){.melding-vak{flex-direction:column; align-items:flex-start; padding:18px 20px}.melding p{font-size:15px}}
+
 /* hero */
 .hero{position:relative; padding:40px 0 90px; overflow:hidden}
 body{position:relative}

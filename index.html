@@ -60,6 +60,13 @@
  "openingHoursSpecification": [
   {
    "@type": "OpeningHoursSpecification",
+   "opens": "00:00",
+   "closes": "00:00",
+   "validFrom": "2027-01-08",
+   "validThrough": "2027-02-07"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
    "dayOfWeek": [
     "Monday",
     "Thursday"
@@ -224,7 +231,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="css/style.css?v=20261126">
+<link rel="stylesheet" href="css/style.css?v=20261228">
 </head>
 <body>
 <svg id="trail" aria-hidden="true"><path class="track"/><path class="carve"/></svg>
@@ -244,6 +251,19 @@
 </header>
 
 <main id="top">
+<!-- Tijdelijke melding winter 2027: na 18 februari 2027 weghalen, samen met de sluiting in openingHoursSpecification (JSON-LD) -->
+<section class="melding" id="melding" aria-label="Aangepaste openingstijden">
+  <div class="wrap">
+    <div class="melding-vak">
+      <div>
+        <p class="melding-kop">Gesloten van 8 januari tot en met 7 februari</p>
+        <p><b>Nog vóór de sluiting?</b> Breng je ski’s of snowboard uiterlijk maandag 4 januari. Ophalen kan dan op donderdag 7 januari.</p>
+        <p><b>Weer open:</b> van 8 februari tot en met 18 februari. Je kunt nu al een afspraak maken.</p>
+      </div>
+      <a class="btn" href="https://wa.me/31616755014">Maak een afspraak</a>
+    </div>
+  </div>
+</section>
 <div class="hero">
   <span class="side l" aria-hidden="true">WAXEN · SLIJPEN · VULLEN</span>
   <span class="side r" aria-hidden="true">WAXEN · SLIJPEN · VULLEN</span>
