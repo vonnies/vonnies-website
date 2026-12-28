@@ -116,7 +116,7 @@ Lokaal bekijken: `python3 -m http.server 8000` in de repo-map en open http://loc
 Geen Google Analytics of andere externe tracker: een eigen teller zonder cookies en zonder opgeslagen IP-adressen. Daardoor is geen cookiebanner nodig en hoeft de CSP niet aangepast te worden (`connect-src 'self'`).
 
 - `js/main.js` (onderste blok) stuurt met `navigator.sendBeacon` meldingen naar `/api/e`. Alleen op het echte domein; op localhost logt hij ze met `console.debug('[meting]', …)`.
-  - `bezoek`: elke paginaweergave (`label` = pad, `ref` = domein waar de bezoeker vandaan kwam)
+  - `bezoek`: elke paginaweergave (`label` = pad, `ref` = domein waar de bezoeker vandaan kwam; staat er een bekende AI-tool in `?utm_source=`, zoals `chatgpt.com`, dan telt die als bron, sinds 28-12-2026)
   - `klik`: elke link of knop (`label` = whatsapp, whatsapp-advies, bellen, mail, instagram, maps, `menu #…`, `link #…` of extern domein; `section` = waar op de pagina; `tekst` = knoptekst). Ook `menuknop`.
   - `keuzehulp`: ingevulde keuzehulp als `gear/when/level`, bijv. `board/mid/sport`
   - `gezien`: een sectie is in beeld gekomen (één keer per paginaweergave), dus hoe ver mensen scrollen
@@ -128,6 +128,7 @@ Geen Google Analytics of andere externe tracker: een eigen teller zonder cookies
 - Cijfers bekijken: Cloudflare → Storage & databases → D1 → vonnies-stats → Console. Voorbeelden:
   - bezoekers per dag: `SELECT substr(ts,1,10) AS dag, count(*) AS weergaven, count(DISTINCT visitor) AS bezoekers FROM events WHERE type='bezoek' GROUP BY dag ORDER BY dag DESC;`
   - waar wordt op geklikt: `SELECT label, section, count(*) AS n FROM events WHERE type='klik' GROUP BY label, section ORDER BY n DESC;`
+  - bezoekers via AI-tools: `SELECT ref, count(*) AS n FROM events WHERE type='bezoek' AND (ref LIKE '%chatgpt%' OR ref LIKE '%openai%' OR ref LIKE '%perplexity%' OR ref LIKE '%gemini%' OR ref LIKE '%copilot%' OR ref LIKE '%claude%' OR ref LIKE '%mistral%' OR ref LIKE '%grok%') GROUP BY ref ORDER BY n DESC;`
   - hoe ver scrollen mensen: `SELECT label, count(*) AS n FROM events WHERE type='gezien' GROUP BY label ORDER BY n DESC;`
 - Gratis limiet D1: 100.000 schrijfacties per dag; ruim voldoende.
 

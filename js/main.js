@@ -96,6 +96,11 @@
 
   var ref='';
   try{ if(document.referrer){ var h=new URL(document.referrer).hostname; if(h!==location.hostname) ref=h; } }catch(e){}
+  /* AI-tools zetten vaak ?utm_source=chatgpt.com achter een link. Alleen deze bekende namen tellen als bron. */
+  var AI={chatgpt:'chatgpt.com',openai:'chatgpt.com',perplexity:'perplexity.ai',gemini:'gemini.google.com',
+    copilot:'copilot.microsoft.com',claude:'claude.ai',mistral:'chat.mistral.ai',grok:'grok.com'};
+  var utm=/[?&]utm_source=(?:www\.|chat\.)?(chatgpt|openai|perplexity|gemini|copilot|claude|mistral|grok)(?:\.[a-z.]+)?(?:&|$)/i.exec(q);
+  if(utm) ref=AI[utm[1].toLowerCase()];
   meet('bezoek',{l:location.pathname,r:ref});
 
   function soort(a){
