@@ -45,6 +45,8 @@ Lokaal bekijken: `python3 -m http.server 8000` in de repo-map en open http://loc
 | Race Base-wax (incl. indoor, RB White) | +€2,50 | +€2,50 |
 | Topsheetreiniging | +€2,50 | +€2,50 |
 
+**Vonnies-muts: €30**, exclusief verzendkosten. Ophalen in Ridderkerk of laten opsturen; bestellen via WhatsApp. Kleuren: donkerblauw (navy)/geel, petrolblauw/lila, olijfgroen/zwart, roestrood/wit. De prijs staat op drie plekken in `index.html`: de verwijzing in de hero, het blok `#muts` en de ingevulde WhatsApp-tekst van de knop.
+
 **Prijzen of openingstijden wijzigen? Pas ze op ALLE plekken aan:**
 1. de prijstabel in `index.html` (`#prijzen`)
 2. de JSON-LD in de `<head>` van `index.html` (`hasOfferCatalog`, `priceRange`, `openingHoursSpecification`)
